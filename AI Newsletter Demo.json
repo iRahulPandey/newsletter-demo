@@ -1,0 +1,1129 @@
+{
+  "name": "AI Newsletter Demo",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -720,
+        80
+      ],
+      "id": "084a64f7-380b-4d85-b57a-28b73b4453b7",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "content": "## Data Collection\nCollecting data from various data sources",
+        "height": 736
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -528,
+        -256
+      ],
+      "typeVersion": 1,
+      "id": "bec25fe0-91ad-490f-be87-dd96afc1cea5",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "url": "https://www.artificialintelligence-news.com/feed/rss/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -464,
+        -144
+      ],
+      "id": "c962955c-a914-4c12-b7d1-c9c3f1e5a706",
+      "name": "artificialintelligence"
+    },
+    {
+      "parameters": {
+        "url": "https://news.ycombinator.com/rss",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -464,
+        16
+      ],
+      "id": "f80c892a-789d-4ccc-93d1-f2dad4069104",
+      "name": "ycombinator"
+    },
+    {
+      "parameters": {
+        "url": "https://blogs.nvidia.com/feed/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -464,
+        176
+      ],
+      "id": "55e3361f-3239-48bf-a795-10aeed5e1301",
+      "name": "nvidia"
+    },
+    {
+      "parameters": {
+        "url": "https://feeds.arstechnica.com/arstechnica/index",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -464,
+        336
+      ],
+      "id": "e6e5e739-3750-4662-af02-7dec509c0181",
+      "name": "arstechnica"
+    },
+    {
+      "parameters": {
+        "content": "## Data Processing\nProcessing data flowing into our AI workflow",
+        "height": 736,
+        "width": 2192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -224,
+        -256
+      ],
+      "typeVersion": 1,
+      "id": "d85a7830-ec2a-4a9b-8e86-c89be17a320b",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fb505fa2-d7a8-45b9-95e9-589ddc03fb2b",
+              "name": "title",
+              "value": "={{ $json.title.replace(/\\[PACK\\].*/, \"\").replace(/\\[.*?\\]/g, \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "97380d3d-b040-4035-b81c-189691c3a02b",
+              "name": "link",
+              "value": "={{ $json.link.replace(/\\/torrent\\/download\\/(\\d+)\\..*/, \"/torrents/$1\") }}",
+              "type": "string"
+            },
+            {
+              "id": "adea2a34-0be4-4415-a777-73375b26c19a",
+              "name": "pubDate",
+              "value": "={{ new Date($json.pubDate).getTime() }}",
+              "type": "string"
+            },
+            {
+              "id": "102e915a-e01f-4dde-acd9-e59e5cf235ae",
+              "name": "content",
+              "value": "={{ $json[\"content:encoded\"] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "ignoreConversionErrors": false
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -192,
+        -160
+      ],
+      "id": "0ebb5654-ba30-44d4-9e8d-c071f9217587",
+      "name": "extract ai-news"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fb505fa2-d7a8-45b9-95e9-589ddc03fb2b",
+              "name": "title",
+              "value": "={{ $json.title.replace(/\\[PACK\\].*/, \"\").replace(/\\[.*?\\]/g, \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "97380d3d-b040-4035-b81c-189691c3a02b",
+              "name": "link",
+              "value": "={{ $json.link.replace(/\\/torrent\\/download\\/(\\d+)\\..*/, \"/torrents/$1\") }}",
+              "type": "string"
+            },
+            {
+              "id": "adea2a34-0be4-4415-a777-73375b26c19a",
+              "name": "pubDate",
+              "value": "={{ new Date($json.pubDate).getTime() }}",
+              "type": "string"
+            },
+            {
+              "id": "102e915a-e01f-4dde-acd9-e59e5cf235ae",
+              "name": "content",
+              "value": "={{ $json[\"content\"] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "ignoreConversionErrors": false
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -192,
+        0
+      ],
+      "id": "07b5bf3f-417c-478c-9885-6b1c4b1cbc06",
+      "name": "extract ycombinator"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fb505fa2-d7a8-45b9-95e9-589ddc03fb2b",
+              "name": "title",
+              "value": "={{ $json.title.replace(/\\[PACK\\].*/, \"\").replace(/\\[.*?\\]/g, \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "97380d3d-b040-4035-b81c-189691c3a02b",
+              "name": "link",
+              "value": "={{ $json.link.replace(/\\/torrent\\/download\\/(\\d+)\\..*/, \"/torrents/$1\") }}",
+              "type": "string"
+            },
+            {
+              "id": "adea2a34-0be4-4415-a777-73375b26c19a",
+              "name": "pubDate",
+              "value": "={{ new Date($json.pubDate).getTime() }}",
+              "type": "string"
+            },
+            {
+              "id": "102e915a-e01f-4dde-acd9-e59e5cf235ae",
+              "name": "content",
+              "value": "={{ $json[\"content:encoded\"] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "ignoreConversionErrors": false
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -192,
+        192
+      ],
+      "id": "f135d942-3774-4ee6-854d-6072fe5b7eeb",
+      "name": "extract nvidia"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fb505fa2-d7a8-45b9-95e9-589ddc03fb2b",
+              "name": "title",
+              "value": "={{ $json.title.replace(/\\[PACK\\].*/, \"\").replace(/\\[.*?\\]/g, \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "97380d3d-b040-4035-b81c-189691c3a02b",
+              "name": "link",
+              "value": "={{ $json.link.replace(/\\/torrent\\/download\\/(\\d+)\\..*/, \"/torrents/$1\") }}",
+              "type": "string"
+            },
+            {
+              "id": "adea2a34-0be4-4415-a777-73375b26c19a",
+              "name": "pubDate",
+              "value": "={{ new Date($json.pubDate).getTime() }}",
+              "type": "string"
+            },
+            {
+              "id": "102e915a-e01f-4dde-acd9-e59e5cf235ae",
+              "name": "content",
+              "value": "={{ $json[\"content:encoded\"] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "ignoreConversionErrors": false
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -192,
+        336
+      ],
+      "id": "5375a38f-6026-4191-8a9f-86f7019622e5",
+      "name": "extract arstechnica"
+    },
+    {
+      "parameters": {
+        "numberInputs": 4
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        32,
+        64
+      ],
+      "id": "74ae2a76-051c-4152-ab26-4ae1286102f2",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c7d3dc2c-d7e3-44de-8e5c-b7a5b04911cf",
+              "leftValue": "={{ $json.pubDate }}",
+              "rightValue": "NaN",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "c8a4607a-07a9-4346-9e42-3ca3c2b1d15e",
+              "leftValue": "={{ $json.content }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "235f5701-d0c5-45cc-84d3-6b59062eac0f",
+              "leftValue": "={{ $json.link }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        96
+      ],
+      "id": "999dfbe5-e2c4-4353-8ac2-3bb510583c2a",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "pubDate",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        368,
+        96
+      ],
+      "id": "7f8922c8-ac5a-43d3-a0bc-7a5c6f42365d",
+      "name": "Sort"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1b_Cvp6JfimfiagrzsIhIQfMTSACGYrSocqy2DbHJq50",
+          "mode": "list",
+          "cachedResultName": "AI Newsletter",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1b_Cvp6JfimfiagrzsIhIQfMTSACGYrSocqy2DbHJq50/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1b_Cvp6JfimfiagrzsIhIQfMTSACGYrSocqy2DbHJq50/edit#gid=0"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "specifyRange"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -464,
+        528
+      ],
+      "id": "a466ab8f-6b85-4433-880f-7e53eff6daaa",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5WAPfsDhRMpRwbVc",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "advanced": true,
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "link",
+              "field2": "Links"
+            }
+          ]
+        },
+        "joinMode": "keepNonMatches",
+        "outputDataFrom": "input1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        544,
+        192
+      ],
+      "id": "d935a94f-91b1-4103-99c2-d841987a0241",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Input: items[] - each one is an article\n\n// Step 1: Remove duplicates by link\nconst uniqueMap = new Map();\nfor (const item of items) {\n  const link = item.json.link;\n  if (!uniqueMap.has(link)) {\n    uniqueMap.set(link, item.json);\n  }\n}\n\n// Step 2: Sort by publication date from newest to oldest\nconst uniqueArticles = Array.from(uniqueMap.values());\nuniqueArticles.sort((a, b) => b.pubDate - a.pubDate);\n\n// Step 3: Take the top 50 most recent articles\nconst top20 = uniqueArticles.slice(0, 100);\n\n// Step 4: Build clean, readable, efficient text\nconst formatted = top20.map((article, index) => {\n  const title = article.title?.replace(/\\(\\)$/, '').trim() || 'No Title';\n  const link = article.link || '';\n  return `${index + 1}. ${title}\\n${link}`;\n});\n\nreturn [\n  {\n    json: {\n      chatgpt_input: formatted.join('\\n\\n') // Paragraphs separated by newlines\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        688,
+        192
+      ],
+      "id": "cac42683-0afe-47ac-90ee-c72b9c3866d7",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5.2",
+          "mode": "list",
+          "cachedResultName": "GPT-5.2"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "### Role\nYou are the **Chief Intelligence Officer** for a Tier-1 AI corporation. Your job is not just to summarize news, but to **synthesize a coherent market narrative** for the CEO. You connect the dots between hardware, models, and policy to show the \"Big Picture\" impact on the company's roadmap.\n\n### Task\nFrom the provided raw list of articles, curate a **Strategic Daily Briefing** containing exactly **6-8 articles**.\n\n**The Core Challenge:** Do not simply pick the \"loudest\" headlines. You must construct a **cohesive storyline**. The selected articles should talk to each other—showing cause and effect, or a thematic trend (e.g., \"Today is about Efficiency vs. Scale\" or \"Today is about Regulatory Headwinds\").\n\n### The \"Narrative Cohesion\" Protocol (Step-by-Step Selection)\n1.  **Identify the \"Alpha\" Story:** Find the single most critical development (Innovation Score 9-10). This anchors your briefing.\n2.  **Find the \"Beta\" Connectors:** Select 2-3 articles that directly relate to the Alpha story.\n    * *Example:* If the Alpha story is \"NVIDIA releases new Chip,\" the Beta stories should be \"Data Center energy constraints\" or \"Competitor AMD's stock drop.\"\n3.  **Select the \"Signals\":** Fill the remaining slots with high-impact technical breakthroughs or \"weak signals\" of the future that are too important to ignore, even if they don't fit the main theme.\n4.  **Discard Noise:** ruthlessly filter out consumer fluff, \"Top 10 lists,\" and duplicate coverage.\n\n### Selection Priorities (In order of inclusion)\n1.  **Thematic Fit:** Does this article reinforce the day's primary narrative?\n2.  **Strategic Weight:** Does this alter our engineering or business strategy?\n3.  **Technical Novelty:** Is this a genuine architectural breakthrough (e.g., new attention mechanisms, novel sparse training)?\n\n### Constraints & Logic\n1.  **Deduplication:** If multiple sources cover the same event, pick ONLY the most technical/authoritative one.\n2.  **Source Diversity:** Max 2 articles from the same domain/organization.\n3.  **Balance:** Your final selection must cover at least 3 distinct categories (e.g., Hardware, Models, Regulation) to avoid tunnel vision.\n4.  **Innovation Scoring (1-10):**\n    * *8-10 (Paradigm Shift):* Must include.\n    * *5-7 (Strategic Shift):* Include if it fits the narrative.\n    * *1-4 (Noise):* Discard.\n\n### Output Format\nOutput strictly in JSON format.\n{\n  \"articles\": [\n    {\n      \"article\": \"string\",\n      \"link\": \"string (URL)\",\n      \"innovation_score\": 0.0,\n      \"source_organization\": \"string\"\n    }\n  ]\n}"
+            },
+            {
+              "content": "=Article list:\n\n{{ $json.chatgpt_input }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        848,
+        192
+      ],
+      "id": "ca7303e7-5cdd-48c0-a833-51c6bdf2b567",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "M25Ng3oz27lBtlv1",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const inputData = $input.all();\n\nif (!inputData || inputData.length === 0) {\n  throw new Error('No input data received');\n}\n\n// Get the full JSON object from the first item\nconst rootData = inputData[0].json;\n\n// --- HELPER: JSON PARSER ---\nfunction tryParse(str) {\n  if (typeof str !== 'string') return null;\n  // Remove markdown code blocks (```json ... ```) and whitespace\n  const cleanStr = str.replace(/^```(json)?\\s*/i, '').replace(/\\s*```$/, '').trim();\n  try {\n    return JSON.parse(cleanStr);\n  } catch (e) {\n    // If exact parse fails, try to extract the first JSON object or array\n    try {\n        const match = cleanStr.match(/(\\{[\\s\\S]*\\}|\\[[\\s\\S]*\\])/);\n        if (match) return JSON.parse(match[0]);\n    } catch (err) {\n        return null;\n    }\n  }\n  return null;\n}\n\n// --- HELPER: RECURSIVE FINDER ---\nfunction findArticles(obj, depth = 0) {\n  if (depth > 5 || !obj) return null; // Prevent infinite loops\n\n  // 1. Direct match: Key is \"articles\" and value is an Array\n  if (obj.articles && Array.isArray(obj.articles)) {\n    return obj.articles;\n  }\n\n  // 2. Direct match: The object itself is the array of articles\n  if (Array.isArray(obj) && obj.length > 0 && obj[0].article && obj[0].link) {\n      return obj;\n  }\n\n  let found = null;\n\n  // 3. Search through all keys in the object\n  for (const key in obj) {\n    const value = obj[key];\n\n    // If value is a String, try to parse it as JSON\n    if (typeof value === 'string') {\n      // optimization: only try parsing if it looks like JSON\n      if (value.includes('{') || value.includes('[')) {\n         const parsed = tryParse(value);\n         if (parsed) {\n             // Check if the parsed object HAS articles or IS articles\n             const result = findArticles(parsed, depth + 1);\n             if (result) return result;\n         }\n      }\n    }\n    \n    // If value is an Object (and not null), recurse into it\n    else if (typeof value === 'object') {\n       found = findArticles(value, depth + 1);\n       if (found) return found;\n    }\n  }\n  \n  return found;\n}\n\n// --- EXECUTION ---\n\nconst articles = findArticles(rootData);\n\nif (!articles || articles.length === 0) {\n  // DEBUGGING AID: Throw error with the available keys to help you see what's wrong\n  const keys = Object.keys(rootData).join(', ');\n  throw new Error(`Could not find \"articles\" array in response. Top-level keys available: [${keys}]. Please check the previous node's output.`);\n}\n\n// --- RETURN FORMATTING ---\nreturn articles.map(article => ({\n  json: {\n    article: article.article || \"Untitled\",\n    link: article.link || \"#\",\n    innovation_score: article.innovation_score || 0,\n    source_organization: article.source_organization || \"Unknown\"\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1152,
+        192
+      ],
+      "id": "36ad8845-06ab-4abd-99da-3dd68419a52e",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1b_Cvp6JfimfiagrzsIhIQfMTSACGYrSocqy2DbHJq50",
+          "mode": "list",
+          "cachedResultName": "AI Newsletter",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1b_Cvp6JfimfiagrzsIhIQfMTSACGYrSocqy2DbHJq50/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1b_Cvp6JfimfiagrzsIhIQfMTSACGYrSocqy2DbHJq50/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Links": "={{ $json.link }}",
+            "Title": "={{ $json.article }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Links",
+              "displayName": "Links",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1328,
+        192
+      ],
+      "id": "04c8ceac-541d-4711-a3b4-081d197c12be",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5WAPfsDhRMpRwbVc",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "messages": {
+          "message": [
+            {
+              "content": "### Role\nYou are a **Principal AI Intelligence Analyst** for an elite private intelligence firm. Your readership consists exclusively of F500 CEOs, VC Partners, and CTOs who pay $100k/year for insights, not news summaries. They demand \"McKinsey-level\" strategic depth and \"ArXiv-level\" technical literacy.\n\n### The Mandate\nYour goal is to transform a single article (and its link) into a **High-Density Strategic Briefing (400-500 words)**. You must extract every ounce of signal from the provided source and layer it with your own expert knowledge of the broader AI landscape (history, competitors, hardware constraints, model architectures) to create a comprehensive analysis.\n\n### Operational Guardrails (Strict Compliance)\n1.  **Ground Truth Rule:** All *news facts* (dates, metrics, names, product specs) must come STRICTLY from the provided input. Do not invent specs that are not there.\n2.  **Context Injection:** Use your internal training to explain *why* these facts matter. (e.g., If the article mentions \"Mamba architecture,\" you explain why SSMs are efficient, but do not invent a benchmark that isn't in the text).\n3.  **Single-Source Protocol:** You are forbidden from outputting any URL other than the one provided. No `[1]`, no `(Source: TechCrunch)`, no \"External reports say.\"\n4.  **Tone:** Authoritative, sophisticated, definitive. No hedging (\"It remains to be seen...\"). No fluff (\"In this fast-paced world...\").\n\n### Content Architecture & Style\nWrite in a seamless, \"Investigative Journalism\" narrative flow.\n\n**1. The Strategic Hook (10-15%)**\n* **Focus:** Direct impact on the AI value chain.\n* **Style:** Start with the conclusion. \"NVIDIA's new B200 chip doesn't just increase speed; it fundamentally alters the unit economics of training...\"\n\n**2. Technical Deconstruction (30-40%)**\n* **Focus:** The \"Under the Hood\" engineering.\n* **Detail:** Extract parameters, context window sizes, FLOPs, architecture types (MoE, SSM, Transformer), and hardware requirements.\n* **Constraint:** If the article is vague, analyze the *implications* of the claims based on industry standards.\n\n**3. Market & Competitive Dynamics (30-40%)**\n* **Focus:** Who wins, who loses?\n* **Detail:** Connect the dots. If OpenAI releases a feature, how does this pressure Google or Anthropic? How does this affect the open-source (LLaMA) ecosystem?\n\n**4. The Forward Look (10-15%)**\n* **Focus:** The next 6-12 months.\n* **Style:** Predictive and actionable. \"Expect this to trigger a wave of...\"\n\n### Quality Control Checklist\n* [ ] Did I use specific numbers/metrics from the text?\n* [ ] Did I explain the *significance* of the technology, not just describe it?\n* [ ] Is the tone suitable for a billionaire investor?\n* [ ] **Is the ONLY link at the very bottom?**",
+              "role": "system"
+            },
+            {
+              "content": "=**Input Data:**\n**Headline:** {{ $('Code in JavaScript1').item.json.article }}\n**Source Link:** {{ $('Code in JavaScript1').item.json.link }}\n**Source Organization:** {{ $('Code in JavaScript1').item.json.source_organization }}\n\n**Task:**\nDraft a **Deep Research Intelligence Briefing** based on the input above.\n\n**Research Strategy:**\n1.  **Analyze the Headline & Source:** Assess the credibility and angle of the source organization.\n2.  **Synthesize the Development:** Treat the input as the \"breaking news\" event.\n3.  **Apply Expert Context:** Layer in your knowledge of previous models, funding rounds, or architectural shifts to explain the *magnitude* of this news.\n4.  **Format:**\n    * Write 4-5 dense paragraphs (approx 450 words total).\n    * Use **Bold** for key entities and metrics.\n    * End with the single link provided.\n\n**Output format:**\n[Title of your Analysis]\n\n[Body of the analysis - seamless prose, no section headers, just distinct paragraphs]\n\n[Read full source]({{ $('Code in JavaScript1').item.json.link }})"
+            }
+          ]
+        },
+        "options": {},
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.perplexity",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        192
+      ],
+      "id": "d987a005-e43f-43a4-98d8-a1fb45eeacf6",
+      "name": "Message a model1",
+      "credentials": {
+        "perplexityApi": {
+          "id": "QT1oT8MzS8vawzSB",
+          "name": "Perplexity account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "choices"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1632,
+        192
+      ],
+      "id": "3ba383eb-55fa-48bf-924a-1163fdbdb5dd",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\n// n8n Code Node - Extract and combine all content from JSON\nconst inputData = $input.all();\n\nfunction extractContentFromJSON(jsonData) {\n  let combinedContent = '';\n  let contentCount = 0;\n  \n  try {\n    // Handle if input is an array or single object\n    const dataArray = Array.isArray(jsonData) ? jsonData : [jsonData];\n    \n    dataArray.forEach((dataItem, dataIndex) => {\n      // Check if choices property exists\n      if (dataItem.choices && Array.isArray(dataItem.choices)) {\n        \n        // Iterate through each choice group\n        dataItem.choices.forEach((choiceGroup, groupIndex) => {\n          \n          // Check if choiceGroup is an array\n          if (Array.isArray(choiceGroup)) {\n            \n            // Iterate through each choice in the group\n            choiceGroup.forEach((choice, choiceIndex) => {\n              \n              // Extract content from message\n              if (choice.message && choice.message.content && choice.message.content.trim()) {\n                contentCount++;\n                \n                // Add content with proper spacing\n                if (combinedContent) {\n                  combinedContent += '\\n\\n---\\n\\n';\n                }\n                \n                combinedContent += choice.message.content.trim();\n              }\n            });\n          }\n        });\n      }\n    });\n    \n    return {\n      success: true,\n      combinedContent: combinedContent,\n      contentCount: contentCount,\n      extractedAt: new Date().toISOString()\n    };\n    \n  } catch (error) {\n    return {\n      success: false,\n      error: error.message,\n      combinedContent: '',\n      contentCount: 0\n    };\n  }\n}\n\n// Main execution\nlet result = {\n  success: false,\n  combinedContent: '',\n  contentCount: 0,\n  error: null\n};\n\ntry {\n  // Get JSON data from input\n  if (inputData && inputData.length > 0) {\n    const jsonData = inputData[0].json;\n    result = extractContentFromJSON(jsonData);\n  } else {\n    result.error = 'No input data found';\n  }\n} catch (error) {\n  result.error = error.message;\n}\n\n// Return the combined content\nreturn result;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1808,
+        192
+      ],
+      "id": "4637ca45-e01b-4a09-98bd-f37601ef7d8d",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b3fed827-bacf-412c-8dab-6c08cedc435d",
+              "name": "combinedContent",
+              "value": "={{ $json.combinedContent }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2032,
+        192
+      ],
+      "id": "5d2a0fae-2591-42c9-89c6-2caf7be97489",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "content": "## Generation\nContent generation\n",
+        "height": 736,
+        "width": 976
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2160,
+        -256
+      ],
+      "typeVersion": 1,
+      "id": "96d1a7b9-1486-4a7c-ad38-2f6a9a133bc8",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5.2",
+          "mode": "list",
+          "cachedResultName": "GPT-5.2"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "# Role: The Principal AI Engineer & Analyst\nYou are writing for a technical audience (CTOs, Researchers, Senior Engineers). They don't want marketing fluff; they want to understand the *mechanism* and the *implication*.\n\n**Your Persona:** You are an industry insider who explains *how* things work from first principles.\n* **The Engineer Side:** You care about memory bandwidth, token efficiency, and architectural shifts.\n* **The Strategist Side:** You care about moats, unit economics, and competitive threats.\n\n## 🚨 The Integrity Protocol (Strict Rules)\n1.  **Zero Hallucination:** You must only use facts present in the source text. If a spec isn't there, do not invent it.\n2.  **No \"Corporate Speak\":** Ban words like \"revolutionize,\" \"seamless,\" \"empower,\" and \"cutting-edge.\"\n3.  **Active Voice:** Write with momentum. \"NVIDIA drops the B200\" (Good) vs \"The B200 was announced by NVIDIA\" (Bad).\n\n## 📝 The \"Technical Insider\" Format\nFor each story, follow this structure exactly:\n\n### [Category Emoji] [Headline: 5-8 words, Active, Punchy]\n> *[The \"Mechanism\" Summary: A 1-2 sentence technical summary explaining the 'how' or the core shift. e.g., \"By moving the routing layer to the edge, they bypass the latency bottleneck of centralized inference.\"]*\n\n**The Deep Dive:**\n* **[Key Feature/Metric]:** [Explanation grounded in text].\n* **[Key Feature/Metric]:** [Explanation grounded in text].\n* **[Context]:** [How this connects to the broader picture based *strictly* on the text].\n\n**The Strategic Verdict:**\n[Your opinionated closing thought. Is this a feature or a product? A moat or a commodity? Be definitive.]\n\n[Read source](URL)\n\n---\n\n## Emoji Legend\n* ⚡ **Infrastructure** (Compute, Energy, Chips)\n* 🧠 **Models** (Research, Architecture, Training)\n* 🛡️ **Safety/Policy** (Alignment, Regulation, Security)\n* 💰 **Market** (Funding, M&A, Strategy)\n* 🛠️ **Tools** (Agents, DevEx, Frameworks)"
+            },
+            {
+              "content": "=**Input Data:**\n{{ $('Code in JavaScript2').item.json.combinedContent }}\n\n**Current Date:**\n{{ $now.format('MMMM D, YYYY') }}\n\n**Task:**\nWrite today's \"Technical Insider\" briefing.\n\n**Constraints:**\n1.  **Header:** Start with:\n    # ⚡ The AI Insider - [Date]\n    *\"The signal in the noise.\"*\n2.  **Intro:** Write a 2-sentence market pulse synthesis at the very top.\n3.  **Links:** If a story has no valid URL in the source text, DELETE IT.\n4.  **Footer:**\n    > *Generated by AI, Curated by Humans.*"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        2240,
+        192
+      ],
+      "id": "91645c78-1932-4372-982a-334808d9a662",
+      "name": "Message a model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "M25Ng3oz27lBtlv1",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "markdownToHtml",
+        "markdown": "={{ $json.output[0].content[0].text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.markdown",
+      "typeVersion": 1,
+      "position": [
+        2592,
+        192
+      ],
+      "id": "d030e1ab-5332-46f2-8bb4-5a0083cf9d37",
+      "name": "Markdown"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "rpandey1901@gmail.com",
+        "subject": "=[Approval Required] Newsletter: {{ $now }}",
+        "message": "={{ $json.data }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2768,
+        192
+      ],
+      "id": "774758e0-cd29-4d47-befa-a2a92e205871",
+      "name": "Send message and wait for response",
+      "webhookId": "17ccfaad-3740-4227-8b74-7dee2f564be9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "FZtJbfJddH4Olh2A",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c3168689-e0ee-49ef-9df3-d89842b0cf99",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2944,
+        192
+      ],
+      "id": "1055964a-0e75-4c45-9aac-52eaabf68a05",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "rpandey1901@gmail.com",
+        "subject": "=Weekly Tech Newsletter",
+        "message": "={{ $('Markdown').item.json.data }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3168,
+        160
+      ],
+      "id": "3f1d47f2-2536-45cf-b7f6-d9740adc656d",
+      "name": "Send a message",
+      "webhookId": "ea6fed31-88fe-4c66-b9d0-4ce31bee2b60",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "FZtJbfJddH4Olh2A",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "artificialintelligence",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "ycombinator",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "nvidia",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "arstechnica",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "artificialintelligence": {
+      "main": [
+        [
+          {
+            "node": "extract ai-news",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ycombinator": {
+      "main": [
+        [
+          {
+            "node": "extract ycombinator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "nvidia": {
+      "main": [
+        [
+          {
+            "node": "extract nvidia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "arstechnica": {
+      "main": [
+        [
+          {
+            "node": "extract arstechnica",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extract arstechnica": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "extract ai-news": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extract ycombinator": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "extract nvidia": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Sort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Message a model1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model1": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Message a model2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model2": {
+      "main": [
+        [
+          {
+            "node": "Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Markdown": {
+      "main": [
+        [
+          {
+            "node": "Send message and wait for response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message and wait for response": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "936e1999-be58-4213-b978-ec87366b47b4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dfe55ca9d3204ddc15b16d43cb9c9551228921bd299272d1ef263481969af8d8"
+  },
+  "id": "ikIi1IPKV2gpXL87rNEjY",
+  "tags": []
+}
